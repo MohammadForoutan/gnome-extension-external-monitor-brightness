@@ -102,7 +102,7 @@ From this project directory, copy the files into your per-user extensions
 folder. The folder name must match the `uuid` in `metadata.json`:
 
 ```sh
-EXT_DIR="$HOME/.local/share/gnome-shell/extensions/external-monitor-brightness@example.com"
+EXT_DIR="$HOME/.local/share/gnome-shell/extensions/external-monitor-brightness@mohammadforoutan.github.io"
 mkdir -p "$EXT_DIR"
 cp metadata.json extension.js stylesheet.css "$EXT_DIR/"
 ```
@@ -120,13 +120,13 @@ Restart GNOME Shell so it discovers the new extension:
 Then enable it:
 
 ```sh
-gnome-extensions enable external-monitor-brightness@example.com
+gnome-extensions enable external-monitor-brightness@mohammadforoutan.github.io
 ```
 
 You can also use the Extensions or Extension Manager app. Check the state with:
 
 ```sh
-gnome-extensions info external-monitor-brightness@example.com
+gnome-extensions info external-monitor-brightness@mohammadforoutan.github.io
 ```
 
 Open Quick Settings from the top-right system menu. The external-monitor

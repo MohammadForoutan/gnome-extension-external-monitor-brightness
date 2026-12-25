@@ -568,7 +568,6 @@ class ExternalBrightnessItem extends QuickSlider {
                 monitor.max = reading.max;
                 monitor.value = clamp(
                     Math.round(reading.current / reading.max * 100), 0, 100);
-                monitor.appliedValue = monitor.value;
                 monitor.error = null;
             } catch (error) {
                 monitor.available = false;
@@ -623,7 +622,6 @@ class ExternalBrightnessItem extends QuickSlider {
             name,
             available: false,
             value: 0,
-            appliedValue: 0,
             max: 100,
             error: null,
             labelItem: null,
@@ -1027,7 +1025,6 @@ class ExternalBrightnessItem extends QuickSlider {
                 return;
 
             monitor.writing = false;
-            monitor.appliedValue = percent;
             this._runtimeErrors.delete(monitor.id);
             this._updateRuntimeStatus();
         } catch (error) {

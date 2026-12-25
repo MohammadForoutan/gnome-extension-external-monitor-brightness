@@ -1,6 +1,7 @@
 {
-  "uuid": "external-monitor-brightness@example.com",
+  "uuid": "external-monitor-brightness@mohammadforoutan.github.io",
   "name": "External Monitor Brightness",
   "description": "Controls external monitor brightness over DDC/CI from a Quick Settings slider and per-monitor submenu.",
+  "url": "https://github.com/MohammadForoutan/gnome-extension-external-monitor-brightness",
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"]
 }
