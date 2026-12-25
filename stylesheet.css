@@ -1,0 +1,32 @@
+/* Minimal additions on top of the native Quick Settings / popup menu theme. */
+
+.external-monitor-brightness-unavailable .slider-bin {
+    opacity: 0.45;
+}
+
+.external-monitor-brightness-percent {
+    font-size: 0.9em;
+    opacity: 0.75;
+}
+
+/* Keep a monitor's label and its own slider visually grouped. */
+.external-monitor-brightness-monitor-slider,
+.external-monitor-brightness-monitor-error {
+    padding-top: 0;
+    padding-bottom: 15px;
+}
+
+.external-monitor-brightness-status-item {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.external-monitor-brightness-status-title {
+    font-weight: bold;
+}
+
+.external-monitor-brightness-status-detail {
+    margin-top: 2px;
+    font-size: 0.9em;
+    opacity: 0.75;
+}

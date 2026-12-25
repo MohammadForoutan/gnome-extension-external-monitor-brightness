@@ -1,0 +1,6 @@
+{
+  "uuid": "external-monitor-brightness@example.com",
+  "name": "External Monitor Brightness",
+  "description": "Controls external monitor brightness over DDC/CI from a Quick Settings slider and per-monitor submenu.",
+  "shell-version": ["45", "46", "47", "48", "49", "50", "51"]
+}
