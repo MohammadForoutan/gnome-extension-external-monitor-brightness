@@ -629,6 +629,7 @@ class ExternalBrightnessItem extends QuickSlider {
             slider: null,
             sliderBin: null,
             sliderItem: null,
+            sliderChangedId: 0,
             suppressSlider: false,
             timerId: 0,
             writing: false,
@@ -679,6 +680,11 @@ class ExternalBrightnessItem extends QuickSlider {
     }
 
     _clearMonitorWidgets(monitor) {
+        if (!this._menuGone && monitor.slider && monitor.sliderChangedId) {
+            monitor.slider.disconnect(monitor.sliderChangedId);
+            monitor.sliderChangedId = 0;
+        }
+        monitor.sliderChangedId = 0;
         monitor.labelItem = null;
         monitor.percentLabel = null;
         monitor.slider = null;
@@ -692,12 +698,16 @@ class ExternalBrightnessItem extends QuickSlider {
             this._menuGone || !this.menu || !this._section)
             return;
 
-        this._section.removeAll();
-        this._syncItem = null;
-        this._runtimeStatus = null;
-
         for (const monitor of this._monitors)
             this._clearMonitorWidgets(monitor);
+
+        if (this._syncItem) {
+            this._syncItem.destroy();
+            this._syncItem = null;
+        }
+
+        this._section.removeAll();
+        this._runtimeStatus = null;
 
         if (this._state === 'loading') {
             this._addStatusItem('Detecting monitors…', '');
@@ -812,7 +822,8 @@ class ExternalBrightnessItem extends QuickSlider {
         monitor.sliderBin = sliderBin;
         monitor.sliderItem = sliderItem;
 
-        slider.connect('notify::value', () => this._onMonitorSliderChanged(monitor));
+        monitor.sliderChangedId = slider.connect('notify::value',
+            () => this._onMonitorSliderChanged(monitor));
     }
 
     _updateHeader() {
@@ -1089,14 +1100,30 @@ class ExternalBrightnessItem extends QuickSlider {
         }
 
         if (!this._menuGone && this.menu) {
+            for (const monitor of this._monitors)
+                this._clearMonitorWidgets(monitor);
+
+            if (this._syncItem) {
+                this._syncItem.destroy();
+                this._syncItem = null;
+            }
+
+            if (this._section) {
+                this._section.destroy();
+                this._section = null;
+            }
+
             if (this._menuOpenId) {
                 this.menu.disconnect(this._menuOpenId);
                 this._menuOpenId = 0;
             }
+            if (this._menuDestroyedId) {
+                this.menu.disconnect(this._menuDestroyedId);
+                this._menuDestroyedId = 0;
+            }
 
             // The menu actor lives in the Quick Settings overlay rather than
             // in the item, so destroy it explicitly before the item itself.
-            // The menu's own "destroy" handler clears _menuDestroyedId.
             this.menu.destroy();
             this.menu = null;
         }
